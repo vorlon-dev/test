@@ -1,0 +1,45 @@
+package io.flutter.embedding.engine.plugins.activity;
+
+import android.app.Activity;
+import android.os.Bundle;
+import io.flutter.plugin.common.PluginRegistry;
+
+/* JADX INFO: compiled from: r8-map-id-9205d25150070a3944dae2d40c6a9279857ae2d5c3acd7f8bfdf5674df895ba5 */
+/* JADX INFO: loaded from: classes3.dex */
+public interface ActivityPluginBinding {
+
+    /* JADX INFO: compiled from: r8-map-id-9205d25150070a3944dae2d40c6a9279857ae2d5c3acd7f8bfdf5674df895ba5 */
+    public interface OnSaveInstanceStateListener {
+        void onRestoreInstanceState(Bundle bundle);
+
+        void onSaveInstanceState(Bundle bundle);
+    }
+
+    void addActivityResultListener(PluginRegistry.ActivityResultListener activityResultListener);
+
+    void addOnNewIntentListener(PluginRegistry.NewIntentListener newIntentListener);
+
+    void addOnSaveStateListener(OnSaveInstanceStateListener onSaveInstanceStateListener);
+
+    void addOnUserLeaveHintListener(PluginRegistry.UserLeaveHintListener userLeaveHintListener);
+
+    void addOnWindowFocusChangedListener(PluginRegistry.WindowFocusChangedListener windowFocusChangedListener);
+
+    void addRequestPermissionsResultListener(PluginRegistry.RequestPermissionsResultListener requestPermissionsResultListener);
+
+    Activity getActivity();
+
+    Object getLifecycle();
+
+    void removeActivityResultListener(PluginRegistry.ActivityResultListener activityResultListener);
+
+    void removeOnNewIntentListener(PluginRegistry.NewIntentListener newIntentListener);
+
+    void removeOnSaveStateListener(OnSaveInstanceStateListener onSaveInstanceStateListener);
+
+    void removeOnUserLeaveHintListener(PluginRegistry.UserLeaveHintListener userLeaveHintListener);
+
+    void removeOnWindowFocusChangedListener(PluginRegistry.WindowFocusChangedListener windowFocusChangedListener);
+
+    void removeRequestPermissionsResultListener(PluginRegistry.RequestPermissionsResultListener requestPermissionsResultListener);
+}

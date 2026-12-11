@@ -1,0 +1,21 @@
+package p000;
+
+/* JADX INFO: compiled from: r8-map-id-9205d25150070a3944dae2d40c6a9279857ae2d5c3acd7f8bfdf5674df895ba5 */
+/* JADX INFO: loaded from: classes3.dex */
+public final enum pg4 extends yi4 {
+    public pg4() {
+        super("ScriptDataEndTagOpen", 17);
+    }
+
+    @Override // p000.yi4
+    /* JADX INFO: renamed from: d */
+    public final void mo370d(gg4 gg4Var, C2393jy c2393jy) {
+        if (c2393jy.m6629d0()) {
+            gg4Var.m4162d(false);
+            gg4Var.m4173o(yi4.f19719H);
+        } else {
+            gg4Var.m4166h("</");
+            gg4Var.m4173o(yi4.f19751f);
+        }
+    }
+}

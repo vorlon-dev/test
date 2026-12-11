@@ -1,0 +1,69 @@
+package androidx.media3.exoplayer.dash;
+
+import androidx.media3.common.C0104C;
+import androidx.media3.exoplayer.dash.manifest.RangedUri;
+import androidx.media3.extractor.ChunkIndex;
+
+/* JADX INFO: compiled from: r8-map-id-9205d25150070a3944dae2d40c6a9279857ae2d5c3acd7f8bfdf5674df895ba5 */
+/* JADX INFO: loaded from: classes.dex */
+public final class DashWrappingSegmentIndex implements DashSegmentIndex {
+    private final ChunkIndex chunkIndex;
+    private final long timeOffsetUs;
+
+    public DashWrappingSegmentIndex(ChunkIndex chunkIndex, long j) {
+        this.chunkIndex = chunkIndex;
+        this.timeOffsetUs = j;
+    }
+
+    @Override // androidx.media3.exoplayer.dash.DashSegmentIndex
+    public long getAvailableSegmentCount(long j, long j2) {
+        return this.chunkIndex.length;
+    }
+
+    @Override // androidx.media3.exoplayer.dash.DashSegmentIndex
+    public long getDurationUs(long j, long j2) {
+        return this.chunkIndex.durationsUs[(int) j];
+    }
+
+    @Override // androidx.media3.exoplayer.dash.DashSegmentIndex
+    public long getFirstAvailableSegmentNum(long j, long j2) {
+        return 0L;
+    }
+
+    @Override // androidx.media3.exoplayer.dash.DashSegmentIndex
+    public long getFirstSegmentNum() {
+        return 0L;
+    }
+
+    @Override // androidx.media3.exoplayer.dash.DashSegmentIndex
+    public long getNextSegmentAvailableTimeUs(long j, long j2) {
+        return C0104C.TIME_UNSET;
+    }
+
+    @Override // androidx.media3.exoplayer.dash.DashSegmentIndex
+    public long getSegmentCount(long j) {
+        return this.chunkIndex.length;
+    }
+
+    @Override // androidx.media3.exoplayer.dash.DashSegmentIndex
+    public long getSegmentNum(long j, long j2) {
+        return this.chunkIndex.getChunkIndex(j + this.timeOffsetUs);
+    }
+
+    @Override // androidx.media3.exoplayer.dash.DashSegmentIndex
+    public RangedUri getSegmentUrl(long j) {
+        ChunkIndex chunkIndex = this.chunkIndex;
+        int i = (int) j;
+        return new RangedUri(null, chunkIndex.offsets[i], chunkIndex.sizes[i]);
+    }
+
+    @Override // androidx.media3.exoplayer.dash.DashSegmentIndex
+    public long getTimeUs(long j) {
+        return this.chunkIndex.timesUs[(int) j] - this.timeOffsetUs;
+    }
+
+    @Override // androidx.media3.exoplayer.dash.DashSegmentIndex
+    public boolean isExplicit() {
+        return true;
+    }
+}

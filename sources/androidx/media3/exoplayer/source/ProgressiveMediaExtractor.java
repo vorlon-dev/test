@@ -1,0 +1,32 @@
+package androidx.media3.exoplayer.source;
+
+import android.net.Uri;
+import androidx.media3.common.DataReader;
+import androidx.media3.exoplayer.analytics.PlayerId;
+import androidx.media3.extractor.ExtractorOutput;
+import androidx.media3.extractor.PositionHolder;
+import java.io.IOException;
+import java.util.List;
+import java.util.Map;
+
+/* JADX INFO: compiled from: r8-map-id-9205d25150070a3944dae2d40c6a9279857ae2d5c3acd7f8bfdf5674df895ba5 */
+/* JADX INFO: loaded from: classes.dex */
+public interface ProgressiveMediaExtractor {
+
+    /* JADX INFO: compiled from: r8-map-id-9205d25150070a3944dae2d40c6a9279857ae2d5c3acd7f8bfdf5674df895ba5 */
+    public interface Factory {
+        ProgressiveMediaExtractor createProgressiveMediaExtractor(PlayerId playerId);
+    }
+
+    void disableSeekingOnMp3Streams();
+
+    long getCurrentInputPosition();
+
+    void init(DataReader dataReader, Uri uri, Map<String, List<String>> map, long j, long j2, ExtractorOutput extractorOutput) throws IOException;
+
+    int read(PositionHolder positionHolder) throws IOException;
+
+    void release();
+
+    void seek(long j, long j2);
+}

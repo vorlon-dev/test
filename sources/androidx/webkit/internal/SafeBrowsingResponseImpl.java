@@ -1,0 +1,76 @@
+package androidx.webkit.internal;
+
+import android.webkit.SafeBrowsingResponse;
+import androidx.webkit.SafeBrowsingResponseCompat;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.Proxy;
+import org.chromium.support_lib_boundary.SafeBrowsingResponseBoundaryInterface;
+import p000.AbstractC2606oe;
+
+/* JADX INFO: compiled from: r8-map-id-9205d25150070a3944dae2d40c6a9279857ae2d5c3acd7f8bfdf5674df895ba5 */
+/* JADX INFO: loaded from: classes.dex */
+public class SafeBrowsingResponseImpl extends SafeBrowsingResponseCompat {
+    private SafeBrowsingResponseBoundaryInterface mBoundaryInterface;
+    private SafeBrowsingResponse mFrameworksImpl;
+
+    public SafeBrowsingResponseImpl(InvocationHandler invocationHandler) {
+        this.mBoundaryInterface = (SafeBrowsingResponseBoundaryInterface) AbstractC2606oe.m8080e(SafeBrowsingResponseBoundaryInterface.class, invocationHandler);
+    }
+
+    private SafeBrowsingResponseBoundaryInterface getBoundaryInterface() {
+        if (this.mBoundaryInterface == null) {
+            this.mBoundaryInterface = (SafeBrowsingResponseBoundaryInterface) AbstractC2606oe.m8080e(SafeBrowsingResponseBoundaryInterface.class, WebViewGlueCommunicator.getCompatConverter().convertSafeBrowsingResponse(this.mFrameworksImpl));
+        }
+        return this.mBoundaryInterface;
+    }
+
+    private SafeBrowsingResponse getFrameworksImpl() {
+        if (this.mFrameworksImpl == null) {
+            this.mFrameworksImpl = WebViewGlueCommunicator.getCompatConverter().convertSafeBrowsingResponse(Proxy.getInvocationHandler(this.mBoundaryInterface));
+        }
+        return this.mFrameworksImpl;
+    }
+
+    @Override // androidx.webkit.SafeBrowsingResponseCompat
+    public void backToSafety(boolean z) {
+        ApiFeature.O_MR1 o_mr1 = WebViewFeatureInternal.SAFE_BROWSING_RESPONSE_BACK_TO_SAFETY;
+        if (o_mr1.isSupportedByFramework()) {
+            ApiHelperForOMR1.backToSafety(getFrameworksImpl(), z);
+        } else {
+            if (!o_mr1.isSupportedByWebView()) {
+                throw WebViewFeatureInternal.getUnsupportedOperationException();
+            }
+            getBoundaryInterface().backToSafety(z);
+        }
+    }
+
+    @Override // androidx.webkit.SafeBrowsingResponseCompat
+    public void proceed(boolean z) {
+        ApiFeature.O_MR1 o_mr1 = WebViewFeatureInternal.SAFE_BROWSING_RESPONSE_PROCEED;
+        if (o_mr1.isSupportedByFramework()) {
+            ApiHelperForOMR1.proceed(getFrameworksImpl(), z);
+        } else {
+            if (!o_mr1.isSupportedByWebView()) {
+                throw WebViewFeatureInternal.getUnsupportedOperationException();
+            }
+            getBoundaryInterface().proceed(z);
+        }
+    }
+
+    @Override // androidx.webkit.SafeBrowsingResponseCompat
+    public void showInterstitial(boolean z) {
+        ApiFeature.O_MR1 o_mr1 = WebViewFeatureInternal.SAFE_BROWSING_RESPONSE_SHOW_INTERSTITIAL;
+        if (o_mr1.isSupportedByFramework()) {
+            ApiHelperForOMR1.showInterstitial(getFrameworksImpl(), z);
+        } else {
+            if (!o_mr1.isSupportedByWebView()) {
+                throw WebViewFeatureInternal.getUnsupportedOperationException();
+            }
+            getBoundaryInterface().showInterstitial(z);
+        }
+    }
+
+    public SafeBrowsingResponseImpl(SafeBrowsingResponse safeBrowsingResponse) {
+        this.mFrameworksImpl = safeBrowsingResponse;
+    }
+}

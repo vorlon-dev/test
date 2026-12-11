@@ -1,0 +1,112 @@
+package com.onesignal.core;
+
+import java.util.LinkedHashSet;
+import p000.C0041an;
+import p000.a42;
+import p000.am2;
+import p000.bm2;
+import p000.ch0;
+import p000.ck1;
+import p000.cl1;
+import p000.cm1;
+import p000.cm2;
+import p000.co1;
+import p000.dm0;
+import p000.dn0;
+import p000.ej1;
+import p000.el1;
+import p000.ex0;
+import p000.fk1;
+import p000.fl1;
+import p000.fp1;
+import p000.g60;
+import p000.h60;
+import p000.ho1;
+import p000.il1;
+import p000.jf3;
+import p000.jl1;
+import p000.jm0;
+import p000.jx0;
+import p000.kk1;
+import p000.ko3;
+import p000.lo1;
+import p000.lx1;
+import p000.mp1;
+import p000.q33;
+import p000.qm1;
+import p000.qx3;
+import p000.r63;
+import p000.r93;
+import p000.rq1;
+import p000.se4;
+import p000.tl1;
+import p000.u52;
+import p000.uk1;
+import p000.v60;
+import p000.vi1;
+import p000.vw0;
+import p000.wj4;
+import p000.wo1;
+import p000.xk1;
+import p000.xl1;
+import p000.xn1;
+import p000.y53;
+import p000.y90;
+import p000.z53;
+import p000.z90;
+import p000.zl1;
+import p000.zn1;
+import p000.zx0;
+
+/* JADX INFO: compiled from: r8-map-id-9205d25150070a3944dae2d40c6a9279857ae2d5c3acd7f8bfdf5674df895ba5 */
+/* JADX INFO: loaded from: classes3.dex */
+public final class CoreModule implements qm1 {
+    @Override // p000.qm1
+    /* JADX INFO: renamed from: a */
+    public final void mo2601a(qx3 qx3Var) {
+        LinkedHashSet linkedHashSet = qx3Var.m9412b(jf3.class).f20108a;
+        linkedHashSet.add(lo1.class);
+        linkedHashSet.add(fp1.class);
+        qx3Var.m9412b(ej1.class).f20108a.add(jl1.class);
+        qx3Var.m9412b(vi1.class).f20108a.add(il1.class);
+        qx3Var.m9411a(y90.f19482a).f20108a.add(ck1.class);
+        qx3Var.m9412b(jm0.class).f20108a.add(xk1.class);
+        qx3Var.m9412b(zx0.class).f20108a.add(fl1.class);
+        qx3Var.m9412b(v60.class).f20108a.add(kk1.class);
+        qx3Var.m9412b(se4.class).f20108a.add(mp1.class);
+        qx3Var.m9412b(ch0.class).f20108a.add(uk1.class);
+        qx3Var.m9412b(lx1.class).f20108a.add(xl1.class);
+        qx3Var.m9412b(g60.class).f20108a.add(g60.class);
+        LinkedHashSet linkedHashSet2 = qx3Var.m9412b(jx0.class).f20108a;
+        linkedHashSet2.add(el1.class);
+        linkedHashSet2.add(fp1.class);
+        qx3Var.m9412b(r93.class).f20108a.add(ho1.class);
+        qx3Var.m9412b(vw0.class).f20108a.add(cl1.class);
+        qx3Var.m9412b(h60.class).f20108a.add(fp1.class);
+        qx3Var.m9412b(ex0.class).f20108a.add(fp1.class);
+        qx3Var.m9412b(dn0.class).f20108a.add(fp1.class);
+        qx3Var.m9412b(a42.class).f20108a.add(a42.class);
+        LinkedHashSet linkedHashSet3 = qx3Var.m9412b(rq1.class).f20108a;
+        linkedHashSet3.add(rq1.class);
+        linkedHashSet3.add(fp1.class);
+        qx3Var.m9412b(y53.class).f20108a.add(y53.class);
+        LinkedHashSet linkedHashSet4 = qx3Var.m9412b(z53.class).f20108a;
+        linkedHashSet4.add(co1.class);
+        linkedHashSet4.add(fp1.class);
+        qx3Var.m9412b(r63.class).f20108a.add(fp1.class);
+        LinkedHashSet linkedHashSet5 = qx3Var.m9412b(ko3.class).f20108a;
+        linkedHashSet5.add(ko3.class);
+        linkedHashSet5.add(wo1.class);
+        qx3Var.m9412b(u52.class).f20108a.add(zl1.class);
+        LinkedHashSet linkedHashSet6 = qx3Var.m9412b(C0041an.class).f20108a;
+        linkedHashSet6.add(fk1.class);
+        linkedHashSet6.add(fp1.class);
+        qx3Var.m9412b(dm0.class).f20108a.add(fp1.class);
+        qx3Var.m9412b(wj4.class).f20108a.add(fp1.class);
+        qx3Var.m9412b(q33.class).f20108a.add(fp1.class);
+        qx3Var.m9411a(z90.f20385a).f20108a.add(zn1.class);
+        qx3Var.m9412b(cm2.class).f20108a.add(xn1.class);
+        qx3Var.m9412b(am2.class).f20108a.add(tl1.class);
+        qx3Var.m9412b(bm2.class).f20108a.add(cm1.class);
+    }
+}

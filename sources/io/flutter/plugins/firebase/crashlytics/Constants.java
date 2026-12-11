@@ -1,0 +1,43 @@
+package io.flutter.plugins.firebase.crashlytics;
+
+import p000.si0;
+
+/* JADX INFO: compiled from: r8-map-id-9205d25150070a3944dae2d40c6a9279857ae2d5c3acd7f8bfdf5674df895ba5 */
+/* JADX INFO: loaded from: classes3.dex */
+public class Constants {
+    public static final String BUILD_ID = "buildId";
+    public static final String CLASS = "class";
+    public static final String CRASH_EVENT_KEY = "com.firebase.crashlytics.flutter.fatal";
+    public static final Companion Companion = new Companion(null);
+    public static final String DID_CRASH_ON_PREVIOUS_EXECUTION = "didCrashOnPreviousExecution";
+    public static final String ENABLED = "enabled";
+    public static final String EXCEPTION = "exception";
+    public static final String FATAL = "fatal";
+    public static final String FILE = "file";
+    public static final String FIREBASE_APPLICATION_EXCEPTION = "_ae";
+    public static final String FLUTTER_ERROR_EXCEPTION = "flutter_error_exception";
+    public static final String FLUTTER_ERROR_REASON = "flutter_error_reason";
+    public static final String IDENTIFIER = "identifier";
+    public static final String INFORMATION = "information";
+    public static final String IS_CRASHLYTICS_COLLECTION_ENABLED = "isCrashlyticsCollectionEnabled";
+    public static final String KEY = "key";
+    public static final String LINE = "line";
+    public static final String LOADING_UNITS = "loadingUnits";
+    public static final String MESSAGE = "message";
+    public static final String METHOD = "method";
+    public static final String REASON = "reason";
+    public static final String STACK_TRACE_ELEMENTS = "stackTraceElements";
+    public static final String TIMESTAMP = "timestamp";
+    public static final String UNSENT_REPORTS = "unsentReports";
+    public static final String VALUE = "value";
+
+    /* JADX INFO: compiled from: r8-map-id-9205d25150070a3944dae2d40c6a9279857ae2d5c3acd7f8bfdf5674df895ba5 */
+    public static final class Companion {
+        public /* synthetic */ Companion(si0 si0Var) {
+            this();
+        }
+
+        private Companion() {
+        }
+    }
+}

@@ -1,0 +1,28 @@
+package androidx.media3.common;
+
+import java.util.HashSet;
+
+/* JADX INFO: compiled from: r8-map-id-9205d25150070a3944dae2d40c6a9279857ae2d5c3acd7f8bfdf5674df895ba5 */
+/* JADX INFO: loaded from: classes.dex */
+public final class MediaLibraryInfo {
+    public static final String TAG = "AndroidXMedia3";
+    public static final boolean TRACE_ENABLED = true;
+    public static final String VERSION = "1.9.2";
+    public static final int VERSION_INT = 1009002300;
+    public static final String VERSION_SLASHY = "AndroidXMedia3/1.9.2";
+    private static final HashSet<String> registeredModules = new HashSet<>();
+    private static String registeredModulesString = "media3.common";
+
+    private MediaLibraryInfo() {
+    }
+
+    public static synchronized void registerModule(String str) {
+        if (registeredModules.add(str)) {
+            registeredModulesString += ", " + str;
+        }
+    }
+
+    public static synchronized String registeredModules() {
+        return registeredModulesString;
+    }
+}

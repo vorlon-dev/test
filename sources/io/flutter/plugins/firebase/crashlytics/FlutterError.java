@@ -1,0 +1,11 @@
+package io.flutter.plugins.firebase.crashlytics;
+
+/* JADX INFO: compiled from: r8-map-id-9205d25150070a3944dae2d40c6a9279857ae2d5c3acd7f8bfdf5674df895ba5 */
+/* JADX INFO: loaded from: classes3.dex */
+public class FlutterError extends Exception {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public FlutterError(String str) {
+        super(str);
+        str.getClass();
+    }
+}

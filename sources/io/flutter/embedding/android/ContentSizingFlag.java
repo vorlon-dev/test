@@ -1,0 +1,29 @@
+package io.flutter.embedding.android;
+
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Bundle;
+import io.flutter.Log;
+
+/* JADX INFO: compiled from: r8-map-id-9205d25150070a3944dae2d40c6a9279857ae2d5c3acd7f8bfdf5674df895ba5 */
+/* JADX INFO: loaded from: classes3.dex */
+class ContentSizingFlag {
+    private static final boolean DEFAULT = false;
+    private static final String ENABLE_CONTENT_SIZING = "io.flutter.embedding.android.EnableContentSizing";
+    private static final String TAG = "ContentSizingFlag";
+
+    public static boolean isEnabled(Context context) {
+        Bundle bundle;
+        Context applicationContext = context.getApplicationContext();
+        try {
+            bundle = applicationContext.getPackageManager().getApplicationInfo(applicationContext.getPackageName(), 128).metaData;
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.m5011e(TAG, "Could not get metadata", e);
+            bundle = null;
+        }
+        if (bundle != null) {
+            return bundle.getBoolean(ENABLE_CONTENT_SIZING, false);
+        }
+        return false;
+    }
+}

@@ -1,0 +1,78 @@
+package androidx.media3.exoplayer.hls.playlist;
+
+import android.net.Uri;
+import androidx.media3.exoplayer.hls.HlsDataSourceFactory;
+import androidx.media3.exoplayer.source.MediaSourceEventListener;
+import androidx.media3.exoplayer.upstream.CmcdConfiguration;
+import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy;
+import java.io.IOException;
+import p000.x94;
+
+/* JADX INFO: compiled from: r8-map-id-9205d25150070a3944dae2d40c6a9279857ae2d5c3acd7f8bfdf5674df895ba5 */
+/* JADX INFO: loaded from: classes.dex */
+public interface HlsPlaylistTracker {
+
+    /* JADX INFO: compiled from: r8-map-id-9205d25150070a3944dae2d40c6a9279857ae2d5c3acd7f8bfdf5674df895ba5 */
+    public interface Factory {
+        HlsPlaylistTracker createTracker(HlsDataSourceFactory hlsDataSourceFactory, LoadErrorHandlingPolicy loadErrorHandlingPolicy, HlsPlaylistParserFactory hlsPlaylistParserFactory, CmcdConfiguration cmcdConfiguration, x94 x94Var);
+    }
+
+    /* JADX INFO: compiled from: r8-map-id-9205d25150070a3944dae2d40c6a9279857ae2d5c3acd7f8bfdf5674df895ba5 */
+    public interface PlaylistEventListener {
+        void onPlaylistChanged();
+
+        boolean onPlaylistError(Uri uri, LoadErrorHandlingPolicy.LoadErrorInfo loadErrorInfo, boolean z);
+    }
+
+    /* JADX INFO: compiled from: r8-map-id-9205d25150070a3944dae2d40c6a9279857ae2d5c3acd7f8bfdf5674df895ba5 */
+    public static final class PlaylistResetException extends IOException {
+        public final Uri url;
+
+        public PlaylistResetException(Uri uri) {
+            this.url = uri;
+        }
+    }
+
+    /* JADX INFO: compiled from: r8-map-id-9205d25150070a3944dae2d40c6a9279857ae2d5c3acd7f8bfdf5674df895ba5 */
+    public static final class PlaylistStuckException extends IOException {
+        public final Uri url;
+
+        public PlaylistStuckException(Uri uri) {
+            this.url = uri;
+        }
+    }
+
+    /* JADX INFO: compiled from: r8-map-id-9205d25150070a3944dae2d40c6a9279857ae2d5c3acd7f8bfdf5674df895ba5 */
+    public interface PrimaryPlaylistListener {
+        void onPrimaryPlaylistRefreshed(HlsMediaPlaylist hlsMediaPlaylist);
+    }
+
+    void addListener(PlaylistEventListener playlistEventListener);
+
+    boolean excludeMediaPlaylist(Uri uri, long j);
+
+    long getInitialStartTimeUs();
+
+    HlsMultivariantPlaylist getMultivariantPlaylist();
+
+    HlsMediaPlaylist getPlaylistSnapshot(Uri uri, boolean z);
+
+    boolean isLive();
+
+    boolean isSnapshotValid(Uri uri);
+
+    void maybeThrowPlaylistRefreshError(Uri uri) throws IOException;
+
+    void maybeThrowPrimaryPlaylistRefreshError() throws IOException;
+
+    void refreshPlaylist(Uri uri);
+
+    void removeListener(PlaylistEventListener playlistEventListener);
+
+    void start(Uri uri, MediaSourceEventListener.EventDispatcher eventDispatcher, PrimaryPlaylistListener primaryPlaylistListener);
+
+    void stop();
+
+    default void deactivatePlaylistForPlayback(Uri uri) {
+    }
+}
